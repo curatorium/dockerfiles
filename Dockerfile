@@ -16,7 +16,7 @@ ENV LC_ALL=C.UTF-8
 ENV TERM=linux
 ENV TZ=UTC
 
-ADD https://github.com/curatorium/steward/releases/download/v1.0.0-alpha.7/steward /usr/local/bin/steward
+ADD https://github.com/curatorium/steward/releases/download/v1.0.0-alpha.8/steward /usr/local/bin/steward
 RUN chmod +x /usr/local/bin/steward
 
 COPY base/files /
