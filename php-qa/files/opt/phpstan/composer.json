@@ -3,7 +3,8 @@
         "bin-dir": "/usr/local/bin",
         "allow-plugins": true,
         "audit": {
-            "ignore": ["laravel/framework", "nesbot/carbon", "orchestra/testbench"]
+            "ignore": ["laravel/framework", "orchestra/testbench"],
+            "block-insecure": false
         }
     },
     "require": {

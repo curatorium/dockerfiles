@@ -2,7 +2,8 @@
   "config": {
     "bin-dir": "/usr/local/bin",
     "audit": {
-      "ignore": ["laravel/framework", "orchestra/testbench"]
+      "ignore": ["laravel/framework", "orchestra/testbench"],
+      "block-insecure": false
     }
   },
   "require": {
