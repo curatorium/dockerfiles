@@ -2,8 +2,14 @@
   "config": {
     "bin-dir": "/usr/local/bin",
     "audit": {
-      "ignore": ["laravel/framework", "orchestra/testbench"],
-      "block-insecure": false
+      "ignore": [
+        "laravel/framework",
+        "orchestra/testbench",
+        "PKSA-4m8w-st5d-6d84",
+        "PKSA-b3p7-s4gx-q5h5",
+        "PKSA-f7y1-63y2-26n7",
+        "PKSA-nd2j-dhbc-377c"
+      ]
     }
   },
   "require": {

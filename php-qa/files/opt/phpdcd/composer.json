@@ -1,8 +1,5 @@
 {
     "config": {
-        "audit": {
-            "block-insecure": false
-        },
         "bin-dir": "/usr/local/bin"
     },
     "require": {
