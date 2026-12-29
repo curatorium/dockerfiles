@@ -22,7 +22,7 @@ published by GitHub Actions on native per-architecture runners.
 Six roles in two lineages off `base`:
 
 ```
-base (debian:bookworm-slim)
+base (debian:trixie-slim)
  ├── ci  ── az-ci                    (PHP-free tooling)
  └── php-base ── php-qa ── php-fs    (PHP + nginx)
 ```
@@ -81,7 +81,7 @@ below.
 ### Base image `curatorium/base:$VERSION`
 ex.: `curatorium/base` or `curatorium/base-26.07` or `curatorium/base-26.07-amd64`
 
-Built on `debian:bookworm-slim` -- the OS foundation shared by every role. No
+Built on `debian:trixie-slim` -- the OS foundation shared by every role. No
 PHP, no nginx (those start at `php-base`). Installed by its Stewardfile:
 
 ```bash
@@ -125,11 +125,12 @@ Stewardfile:
 #!/usr/local/bin/steward
 
 apt 7zip
+apt 7zip-standalone
 apt bzip2
 apt git
 apt gron
 apt httpie
-apt libfcgi0ldbl
+apt libfcgi-bin
 apt libmemcached-tools
 apt mariadb-client
 apt openssh-client

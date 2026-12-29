@@ -1,5 +1,6 @@
 #!/usr/local/bin/steward
 
 key microsoft https://packages.microsoft.com/keys/microsoft.asc
-src microsoft https://packages.microsoft.com/repos/azure-cli/ $VERSION_CODENAME main
+# Microsoft publishes no trixie suite for azure-cli; Debian's own package is far behind.
+src microsoft https://packages.microsoft.com/repos/azure-cli/ bookworm main
 apt azure-cli

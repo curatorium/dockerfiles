@@ -9,7 +9,7 @@ ENV ENABLED_SERVICES="php-fpm nginx"
 ENV VAR_DUMPER_FORMAT=server
 
 COPY files /
-COPY --from=nginx:bookworm /docker-entrypoint.d/ /tmp/nginx-entrypoint/
+COPY --from=nginx:trixie /docker-entrypoint.d/ /tmp/nginx-entrypoint/
 COPY mods-available/ /etc/php/${PHPVS}/mods-available/
 
 COPY Stewardfile /tmp/Stewardfile

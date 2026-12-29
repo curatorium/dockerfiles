@@ -3,7 +3,7 @@
 ARG PHPVS
 ARG NODEVS
 
-FROM debian:bookworm-slim AS base
+FROM debian:trixie-slim AS base
 LABEL org.opencontainers.image.authors="Curatorium"
 LABEL org.opencontainers.image.vendor="Curatorium"
 LABEL org.opencontainers.image.licenses="MIT"
@@ -78,7 +78,7 @@ ENV ENABLED_SERVICES="php-fpm nginx"
 ENV VAR_DUMPER_FORMAT=server
 
 COPY php-base/files /
-COPY --from=nginx:bookworm /docker-entrypoint.d/ /tmp/nginx-entrypoint/
+COPY --from=nginx:trixie /docker-entrypoint.d/ /tmp/nginx-entrypoint/
 COPY php-base/mods-available/ /etc/php/${PHPVS}/mods-available/
 
 COPY php-base/Stewardfile /tmp/Stewardfile

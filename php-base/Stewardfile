@@ -1,7 +1,7 @@
 #!/usr/local/bin/steward
 
 key php https://packages.sury.org/php/apt.gpg
-src php https://packages.sury.org/php/ bookworm main
+src php https://packages.sury.org/php/ $VERSION_CODENAME main
 
 # Listed explicitly so apt upgrades a stale copy left by any parent layer (CVE-2026-111497).
 apt libbrotli1
@@ -49,7 +49,7 @@ defer <<<"pecl channel-update pecl.php.net; pecl install timezonedb; phpenmod ti
 ext https://getcomposer.org/installer php -- --version=2.10.2 --install-dir=/usr/local/bin --filename=composer
 
 # newrelic
-key newrelic https://download.newrelic.com/548C16BF.gpg
+key newrelic https://download.newrelic.com/NEWRELIC_APT_2DAD550E.public
 src newrelic https://apt.newrelic.com/debian/ newrelic non-free
 on-amd64 apt newrelic-php5
 defer <<<"phpdismod newrelic"
@@ -61,7 +61,10 @@ apt imagemagick
 apt jpegoptim
 apt optipng
 apt pngquant
-defer <<<"sed -i '/<policy domain="coder" rights="none" pattern="PDF" \/>/d' /etc/ImageMagick-6/policy.xml"
+# Ghostscript-backed formats other than PDF stay blocked; ImageMagick 7 allows them by default.
+defer <<-SH
+	sed -i 's#^</policymap>#  <policy domain="coder" rights="none" pattern="{PS,PS2,PS3,EPS,XPS}" />\n&#' /etc/ImageMagick-7/policy.xml
+SH
 
 # nginx
 apt nginx

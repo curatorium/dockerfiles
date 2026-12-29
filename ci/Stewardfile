@@ -1,11 +1,12 @@
 #!/usr/local/bin/steward
 
 apt 7zip
+apt 7zip-standalone
 apt bzip2
 apt git
 apt gron
 apt httpie
-apt libfcgi0ldbl
+apt libfcgi-bin
 apt libmemcached-tools
 apt mariadb-client
 apt openssh-client

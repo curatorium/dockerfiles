@@ -9,7 +9,7 @@ IFS=$'\n\t'
 cd "$(dirname "$0")"
 
 declare -A PARENT=(
-	[base]="debian:bookworm-slim"
+	[base]="debian:trixie-slim"
 	[ci]="base"
 	[az-ci]="ci"
 	[php-base]="base"
